@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Перевірка на спам</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      width: 420px;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+    input {
+      margin: 6px 0;
+      padding: 8px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 6px;
+      background: #f9f9f9;
+      color: #222;
+      border: 1px solid #ccc;
+      font-size: 18px;
+      text-align: left;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Перевірка на спам</h1>
+    <form id="spamForm">
+      <input type="text" id="textValue" placeholder="Введіть рядок для перевірки" required>
+      <button type="submit">Перевірити</button>
+    </form>
+    <div id="out" class="result"></div>
+  </div>
+
+  <script>
+    function findSpam(str) {
+      let lowCaseStr = str.toLowerCase();
+      let spamWords = ["безкоштовно", "гарантія", "виграш", "клікни"];
+      for (let word of spamWords) {
+        if (lowCaseStr.includes(word)) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    document.getElementById("spamForm").addEventListener("submit", function(event){
+      event.preventDefault();
+      let str = document.getElementById("textValue").value;
+      let result = findSpam(str);
+      if (result) {
+        document.getElementById("out").innerText = "⚠️ У рядку знайдено спам!";
+      } else {
+        document.getElementById("out").innerText = "✅ Спаму не знайдено.";
+      }
+    });
+  </script>
+</body>
+</html>

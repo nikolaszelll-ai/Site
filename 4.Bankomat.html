@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Банкомат</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .atm-box {
+      background: white;
+      padding: 25px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 380px;
+    }
+    input {
+      margin: 6px 0;
+      padding: 8px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #003366;
+    }
+  </style>
+</head>
+<body>
+  <div class="atm-box">
+    <h2>Банкомат</h2>
+    <form id="atmForm">
+      <input type="number" id="moneyInput" placeholder="Введіть суму" required>
+      <button type="submit">Зняти гроші</button>
+    </form>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    document.getElementById("atmForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      let money = +document.getElementById("moneyInput").value;
+
+      if (money < 50 || money > 3000) {
+        document.getElementById("result").textContent =
+          "❌ На жаль, Ви можете зняти гроші на суму від 50 грн до 3000 грн.";
+      } else if (money % 50 === 0) {
+        document.getElementById("result").textContent =
+          `✅ Заберіть гроші на суму ${money} грн!`;
+      } else {
+        document.getElementById("result").textContent =
+          "❌ У банкоматі немає потрібних купюр.";
+      }
+    });
+  </script>
+</body>
+</html>

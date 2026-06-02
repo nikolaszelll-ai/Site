@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Тарас Шевченко</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .form-box {
+      background: white;
+      padding: 25px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 380px;
+    }
+    input {
+      margin: 6px 0;
+      padding: 8px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #003366;
+    }
+    .attempts {
+      font-weight: bold;
+      color: darkred;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>У якому році народився Тарас Григорович Шевченко?</h2>
+    <div class="attempts">У вас є <b>3 спроби</b></div>
+    <form id="quizForm">
+      <input type="number" id="yearInput" placeholder="Введіть рік" required>
+      <button type="submit">Перевірити</button>
+    </form>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    let attempts = 3;
+    const correctYear = 1814;
+
+    document.getElementById("quizForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      let userYear = +document.getElementById("yearInput").value;
+
+      if (userYear === correctYear) {
+        document.getElementById("result").textContent = "✅ Молодець! Ви відповіли правильно!";
+      } else {
+        attempts--;
+        if (attempts === 2) {
+          document.getElementById("result").textContent =
+            "❌ Неправильно. Залишилось 2 спроби.";
+        } else if (attempts === 1) {
+          document.getElementById("result").textContent =
+            "⚠️ Неправильно. Залишилась остання спроба!";
+        } else if (attempts === 0) {
+          document.getElementById("result").textContent =
+            `❌ Ви використали всі спроби. Правильна відповідь: ${correctYear}`;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

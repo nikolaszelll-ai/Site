@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Пропуск на сайт за віком</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .form-box {
+      background: white;
+      padding: 25px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 350px;
+    }
+    input {
+      margin: 6px 0;
+      padding: 8px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #003366;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>Пропуск на сайт</h2>
+    <form id="ageForm">
+      <input type="number" id="ageInput" placeholder="Введіть ваш вік" required>
+      <button type="submit">Перевірити</button>
+    </form>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    document.getElementById("ageForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      let years = +document.getElementById("ageInput").value;
+
+      
+      if (years < 18 || years > 100) {
+        document.getElementById("result").textContent = "❌ Путь закрит";
+      } else {
+        document.getElementById("result").textContent = "✅ Путь відкрит";
+      }
+    });
+  </script>
+</body>
+</html>

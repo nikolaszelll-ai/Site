@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Площа та периметр трикутника</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .form-box {
+      background: white;
+      padding: 25px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 320px;
+    }
+    input {
+      margin: 6px 0;
+      padding: 8px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #003366;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>Розрахунок трикутника</h2>
+    <form id="triangleForm">
+      <input type="number" id="sideA" placeholder="Сторона a" required>
+      <input type="number" id="sideB" placeholder="Сторона b" required>
+      <input type="number" id="sideC" placeholder="Сторона c" required>
+      <button type="submit">Обчислити</button>
+    </form>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    document.getElementById("triangleForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      let a = +document.getElementById("sideA").value;
+      let b = +document.getElementById("sideB").value;
+      let c = +document.getElementById("sideC").value;
+
+      let P = a + b + c;
+      let p = P / 2;
+      let S = Math.sqrt(p * (p - a) * (p - b) * (p - c));
+
+      document.getElementById("result").textContent =
+        `Периметр: ${P}, Площа: ${S.toFixed(2)}`;
+    });
+  </script>
+</body>
+</html>

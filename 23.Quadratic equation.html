@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Корені квадратного рівняння</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      width: 420px;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+    input {
+      margin: 6px 0;
+      padding: 8px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 6px;
+      background: #f9f9f9;
+      color: #222;
+      border: 1px solid #ccc;
+      font-size: 18px;
+      text-align: left;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Корені квадратного рівняння</h1>
+    <form id="quadForm">
+      <input type="number" id="a" placeholder="Введіть a" required>
+      <input type="number" id="b" placeholder="Введіть b" required>
+      <input type="number" id="c" placeholder="Введіть c" required>
+      <button type="submit">Знайти корені</button>
+    </form>
+    <div id="out" class="result"></div>
+  </div>
+
+  <script>
+    document.getElementById("quadForm").addEventListener("submit", function(event){
+      event.preventDefault();
+      let a = +document.getElementById("a").value;
+      let b = +document.getElementById("b").value;
+      let c = +document.getElementById("c").value;
+
+      let D = b*b - 4*a*c;
+      let output = "Рівняння: " + a + "x² + " + b + "x + " + c + " = 0\n";
+      output += "Дискримінант D = " + D + "\n";
+
+      if (D < 0) {
+        output += "Коренів немає (D < 0)";
+      } else if (D === 0) {
+        let x = -b / (2*a);
+        output += "Один корінь: x = " + x;
+      } else {
+        let x1 = (-b - Math.sqrt(D)) / (2*a);
+        let x2 = (-b + Math.sqrt(D)) / (2*a);
+        output += "Два корені:\n";
+        output += "x₁ = " + x1 + "\n";
+        output += "x₂ = " + x2;
+      }
+
+      document.getElementById("out").innerText = output;
+    });
+  </script>
+</body>
+</html>

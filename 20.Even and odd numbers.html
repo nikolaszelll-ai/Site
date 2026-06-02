@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Аналіз числа</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      width: 420px;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+    input {
+      margin: 6px 0;
+      padding: 8px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 6px;
+      background: #f9f9f9;
+      color: #222;
+      border: 1px solid #ccc;
+      font-size: 18px;
+      text-align: left;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Аналіз числа</h1>
+    <form id="numForm">
+      <input type="number" id="numValue" placeholder="Введіть число" required>
+      <button type="submit">Аналізувати</button>
+    </form>
+    <div id="out" class="result"></div>
+  </div>
+
+  <script>
+    document.getElementById("numForm").addEventListener("submit", function(event){
+      event.preventDefault();
+      let num = document.getElementById("numValue").value;
+      let digits = num.split("");
+      let even = [];
+      let odd = [];
+      let sum = 0;
+
+      for (let d of digits) {
+        let n = +d;
+        sum += n;
+        if (n % 2 === 0) {
+          even.push(n);
+        } else {
+          odd.push(n);
+        }
+      }
+
+      let output = "";
+      output += "Число: " + num + "\n";
+      output += "Кількість цифр: " + digits.length + "\n";
+      output += "Парні цифри: " + (even.length ? even.join(", ") : "немає") + "\n";
+      output += "Непарні цифри: " + (odd.length ? odd.join(", ") : "немає") + "\n";
+      output += "Сума цифр: " + sum;
+
+      document.getElementById("out").innerText = output;
+    });
+  </script>
+</body>
+</html>

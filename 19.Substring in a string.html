@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Знаходження підрядка</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      width: 420px;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+    input {
+      margin: 6px 0;
+      padding: 8px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 6px;
+      background: #f9f9f9;
+      color: #222;
+      border: 1px solid #ccc;
+      font-size: 18px;
+      text-align: left;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Знаходження підрядка</h1>
+    <form id="searchForm">
+      <input type="text" id="mainStr" placeholder="Введіть рядок" required>
+      <input type="text" id="subStr" placeholder="Введіть підрядок" required>
+      <button type="submit">Знайти</button>
+    </form>
+    <div id="out" class="result"></div>
+  </div>
+
+  <script>
+    document.getElementById("searchForm").addEventListener("submit", function(event){
+      event.preventDefault();
+      let str = document.getElementById("mainStr").value;
+      let target = document.getElementById("subStr").value;
+      let position = 0;
+      let foundPositions = [];
+
+      while (true) {
+        let searchPos = str.indexOf(target, position);
+        if (searchPos === -1) break;
+        foundPositions.push(searchPos + 1); // рахунок з 1
+        position = searchPos + 1;
+      }
+
+      if (foundPositions.length > 0) {
+        document.getElementById("out").innerText = 
+          "Підрядок \"" + target + "\" знайдено у позиціях: " + foundPositions.join(", ");
+      } else {
+        document.getElementById("out").innerText = 
+          "Підрядок \"" + target + "\" не знайдено.";
+      }
+    });
+  </script>
+</body>
+</html>

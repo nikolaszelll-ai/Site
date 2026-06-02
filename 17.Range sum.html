@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Сума чисел у діапазоні</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      width: 420px;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+    input {
+      margin: 6px 0;
+      padding: 8px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 6px;
+      background: #f9f9f9;
+      color: #222;
+      border: 1px solid #ccc;
+      font-size: 18px;
+      text-align: left;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Сума чисел у діапазоні</h1>
+    <form id="rangeForm">
+      <input type="number" id="minValue" placeholder="Мінімальне число" required>
+      <input type="number" id="maxValue" placeholder="Максимальне число" required>
+      <button type="submit">Обчислити суму</button>
+    </form>
+    <div id="out" class="result"></div>
+  </div>
+
+  <script>
+    document.getElementById("rangeForm").addEventListener("submit", function(event){
+      event.preventDefault();
+      let min = +document.getElementById("minValue").value;
+      let max = +document.getElementById("maxValue").value;
+      let output = "";
+
+      if (isNaN(min) || isNaN(max)) {
+        output = "Це не числа!";
+      } else if (min > max) {
+        output = "Мінімальне число не може бути більшим за максимальне!";
+      } else {
+        let sum = 0;
+        let expression = "";
+
+        for (let i = min; i <= max; i++) {
+          sum += i;
+          expression += i;
+          if (i < max) {
+            expression += "+";
+          }
+        }
+
+        output += "Від " + min + " до " + max + "\n";
+        output += expression + "=" + sum + "\n";
+        output += "Сума чисел у діапазоні від " + min + " до " + max + " дорівнює " + sum;
+      }
+
+      document.getElementById("out").innerText = output;
+    });
+  </script>
+</body>
+</html>

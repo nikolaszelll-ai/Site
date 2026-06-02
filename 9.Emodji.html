@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Unicode Emoji Viewer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      width: 500px;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+    input {
+      margin: 6px 0;
+      padding: 8px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 6px;
+      background: #f9f9f9;
+      color: #222;
+      border: 1px solid #ccc;
+      font-size: 30px;
+      max-height: 400px;
+      overflow-y: auto;
+      line-height: 1.5;
+      text-align: left;
+    }
+    .emoji-line {
+      margin-bottom: 8px;
+    }
+    .code {
+      font-size: 18px;
+      color: #555;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Символи Unicode</h1>
+    <form id="rangeForm">
+      <input type="number" id="start" placeholder="Початок діапазону (наприклад 7000)" required>
+      <input type="number" id="end" placeholder="Кінець діапазону (наприклад 12800)" required>
+      <button type="submit">Підтвердити</button>
+    </form>
+    <div id="out" class="result"></div>
+  </div>
+
+  <script>
+    document.getElementById("rangeForm").addEventListener("submit", function(event){
+      event.preventDefault();
+      let a = +document.getElementById("start").value;
+      let b = +document.getElementById("end").value;
+      let html = "";
+
+      
+      for (let i = a; i <= b; i++) {
+        html += `<div class="emoji-line">&#${i}; <span class="code"> - &#38;#${i};</span></div>`;
+      }
+
+      document.getElementById("out").innerHTML = html || "Нічого не знайдено.";
+    });
+  </script>
+</body>
+</html>

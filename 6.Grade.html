@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Оцінка</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .form-box {
+      background: white;
+      padding: 25px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 350px;
+    }
+    input {
+      margin: 6px 0;
+      padding: 8px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #003366;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>Введіть вашу оцінку</h2>
+    <form id="gradeForm">
+      <input type="number" id="gradeInput" placeholder="Оцінка (1–12)" required>
+      <button type="submit">Перевірити</button>
+    </form>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    document.getElementById("gradeForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      let count = +document.getElementById("gradeInput").value;
+      let message = "";
+
+      
+      switch (count) {
+        case 12:
+          message = "🌟 Дуже яскраво!";
+          break;
+        case 11:
+        case 10:
+          message = "✨ Яскраво!";
+          break;
+        case 9:
+        case 8:
+          message = "🙂 Нормально";
+          break;
+        case 7:
+        case 6:
+        case 5:
+          message = "⚠️ Погано";
+          break;
+        case 4:
+        case 3:
+        case 2:
+        case 1:
+          message = "❌ Дуже погано";
+          break;
+        default:
+          message = "❓ Ви ввели число не з діапазону";
+      }
+
+      document.getElementById("result").textContent = message;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Вгадай число</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    }
+    input {
+      margin: 5px;
+      padding: 6px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      width: 180px;
+    }
+    button {
+      padding: 6px 15px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #003366;
+      font-weight: bold;
+    }
+    .game-box {
+      background: white;
+      display: inline-block;
+      padding: 25px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="game-box">
+    <h2>Вгадай число</h2>
+    <form id="rangeForm">
+      <label>Мінімальне число: <input type="number" id="minValue" required></label><br>
+      <label>Максимальне число: <input type="number" id="maxValue" required></label><br>
+      <button type="submit">Почати гру</button>
+    </form>
+
+    <div id="gameArea" style="display:none;">
+      <label>Ваше число: <input type="number" id="userGuess"></label><br>
+      <button id="checkBtn">Перевірити</button>
+      <div id="result"></div>
+    </div>
+  </div>
+
+  <script>
+    let numX, counter;
+
+    document.getElementById("rangeForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      let min = +document.getElementById("minValue").value;
+      let max = +document.getElementById("maxValue").value;
+
+      if (min > max) [min, max] = [max, min];
+      numX = Math.floor(min + Math.random() * (max - min + 1));
+      counter = 0;
+
+      document.getElementById("gameArea").style.display = "block";
+      document.getElementById("result").textContent = "Гра почалася!";
+    });
+
+    document.getElementById("checkBtn").addEventListener("click", function() {
+      let numUser = +document.getElementById("userGuess").value;
+      counter++;
+
+      if (numUser < numX) {
+        document.getElementById("result").textContent = "Ваше число менше";
+      } else if (numUser > numX) {
+        document.getElementById("result").textContent = "Ваше число більше";
+      } else {
+        document.getElementById("result").textContent =
+          "🎉 Ура! Вгадали число " + numX + " за " + counter + " спроб(и)";
+      }
+    });
+  </script>
+</body>
+</html>

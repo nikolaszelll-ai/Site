@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Возведення в степінь</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      width: 400px;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+    input {
+      margin: 6px 0;
+      padding: 8px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 6px;
+      background: #f9f9f9;
+      color: #222;
+      border: 1px solid #ccc;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Возведення числа у степінь</h1>
+    <form id="powerForm">
+      <input type="number" id="xValue" placeholder="Введіть число" required>
+      <input type="number" id="nValue" placeholder="Введіть степінь" required>
+      <button type="submit">Обчислити</button>
+    </form>
+    <div id="out" class="result"></div>
+  </div>
+
+  <script>
+    function grade(x, n) {
+      let result = 1;
+      for (let i = 1; i <= n; i++) {
+        result = result * x;
+      }
+      return result;
+    }
+
+    document.getElementById("powerForm").addEventListener("submit", function(event){
+      event.preventDefault();
+      let x = +document.getElementById("xValue").value;
+      let n = +document.getElementById("nValue").value;
+      let res = grade(x, n);
+      document.getElementById("out").innerHTML = `${x} у степені ${n} = ${res}`;
+    });
+  </script>
+</body>
+</html>
